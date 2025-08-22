@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Playground 11</title>
+    <!-- Use Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Import Pyodide for running Python in the browser -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <style>
+        /* Custom CSS for a clean, centered layout */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .code-editor {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #000000; /* Black */
+            color: #e2e8f0; /* text-gray-200 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        .output-box {
+            background-color: #1a202c; /* bg-gray-900 */
+            color: #a0aec0; /* text-gray-400 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            white-space: pre-wrap;
+            min-height: 50px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container bg-white shadow-xl rounded-2xl my-8">
+
+        <!-- Header and Introduction -->
+        <header class="text-center p-6 border-b border-gray-200">
+            <h1 class="text-4xl font-bold text-gray-800">Python Playground 11</h1>
+            <h2 class="text-2xl font-semibold text-gray-600 mt-2">Simulating Card Hands</h2>
+            <p class="text-gray-500 mt-4">
+                In this worksheet, we'll combine our knowledge of lists and loops to create a virtual card deck and simulate dealing hands to calculate complex probabilities.
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="p-6">
+
+            <!-- Part 1: Building a Deck -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 1: Building a Deck with Code</h4>
+                <p class="text-gray-700 mb-4">A standard 52-card deck is a perfect real-world example of a Python list. Run the code below to see how a nested loop can efficiently create a list representing a full deck of cards.</p>
+                <div class="code-editor">
+                    <textarea id="code1" class="w-full h-48 bg-transparent text-gray-200 border-none outline-none resize-none" readonly># Create the building blocks for the deck
+suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades']
+ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
+
+# Use a list comprehension (a compact for loop) to build the deck
+deck = [f'{r}_of_{s}' for s in suits for r in ranks]
+
+print(f"Deck created with {len(deck)} cards.")
+print("The first 5 cards are:")
+print(deck[0:5])
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode1" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output1" class="output-box"></pre>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-300 mt-6">
+                    <p class="font-semibold text-gray-800">Analysis Question:</p>
+                    <textarea id="answer1" class="w-full mt-2 p-2 border border-gray-300 rounded-lg h-24" placeholder="Type your answer here...">Why is a nested loop (or a list comprehension, which is a compact nested loop) a good way to create a deck of cards?
+</textarea>
+                </div>
+            </div>
+
+            <!-- Part 2: Fix the Shuffle -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 2: Fix the Shuffle</h4>
+                <p class="text-gray-700 mb-4">The code below is supposed to shuffle the deck, but it has a common bug. The `random.shuffle()` function shuffles a list "in-place," meaning it changes the original list directly and doesn't return a new one. Fix the code so it correctly shuffles and prints the deck.</p>
+                <div class="code-editor">
+                    <textarea id="code2" class="w-full h-48 bg-transparent text-gray-200 border-none outline-none resize-none">import random
+
+suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades']
+ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
+deck = [f'{r}_of_{s}' for s in suits for r in ranks]
+
+# This line is the problem!
+shuffled_deck = random.shuffle(deck)
+
+print("The shuffled deck is:")
+print(shuffled_deck)
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4 space-x-2">
+                    <button id="showHint2" class="px-6 py-2 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition-colors">Show Hint</button>
+                    <button id="runCode2" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div id="hint2" class="mt-4 p-4 bg-yellow-100 text-yellow-800 border-l-4 border-yellow-500 rounded-lg" style="display: none;">
+                    <p class="font-semibold">Hint:</p>
+                    <p>You don't need to assign the result of `random.shuffle(deck)` to a new variable. Call the function on one line, then print the original `deck` variable on the next line to see the shuffled result.</p>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output2" class="output-box"></pre>
+                </div>
+            </div>
+
+            <!-- Part 3: Dealing a Hand -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 3: Dealing a Hand</h4>
+                <p class="text-gray-700 mb-4">You can "deal" cards from a list using slicing. <strong>Your task is to complete the code to create a two-card `hand` by taking the first two cards from the shuffled `deck`.</strong></p>
+                <div class="code-editor">
+                    <textarea id="code3" class="w-full h-48 bg-transparent text-gray-200 border-none outline-none resize-none">import random
+
+suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades']
+ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
+deck = [f'{r}_of_{s}' for s in suits for r in ranks]
+random.shuffle(deck)
+
+# Use list slicing to get the first two cards
+# hand = ...
+
+print("The hand is:")
+print(hand)
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4 space-x-2">
+                    <button id="showHint3" class="px-6 py-2 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition-colors">Show Hint</button>
+                    <button id="runCode3" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div id="hint3" class="mt-4 p-4 bg-yellow-100 text-yellow-800 border-l-4 border-yellow-500 rounded-lg" style="display: none;">
+                    <p class="font-semibold">Hint:</p>
+                    <p>Use list slicing like `deck[0:2]` to get the first two items from the list.</p>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output3" class="output-box"></pre>
+                </div>
+            </div>
+
+            <!-- Part 4: Challenge - Probability of Two Aces -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 4: Challenge - Probability of Two Aces</h4>
+                <p class="text-gray-700 mb-4">Let's find the probability of being dealt two Aces. The theoretical probability is very low (around 0.45%). <strong>Your task is to complete the simulation below to find the experimental probability.</strong></p>
+                <div class="code-editor">
+                    <textarea id="code4" class="w-full h-64 bg-transparent text-gray-200 border-none outline-none resize-none">import random
+
+suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades']
+ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
+deck = [f'{r}_of_{s}' for s in suits for r in ranks]
+
+two_aces_count = 0
+num_simulations = 10000
+
+for _ in range(num_simulations):
+    random.shuffle(deck)
+    hand = deck[0:2]
+    
+    # --- YOUR CODE HERE ---
+    # Write an if statement that checks if the first card in the hand is an Ace
+    # AND the second card in the hand is an Ace.
+    # Hint: You can check if the string 'A_' is in the card name.
+    # If both are Aces, increment the `two_aces_count`.
+    
+
+# Calculate the experimental probability
+probability = two_aces_count / num_simulations
+
+print(f"Simulations run: {num_simulations}")
+print(f"Hands with two Aces: {two_aces_count}")
+print(f"Experimental probability: {probability:.4f}")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode4" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output4" class="output-box"></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let pyodide;
+        let isPyodideReady = false;
+
+        // --- Pyodide Setup ---
+        const runCode1Button = document.getElementById('runCode1');
+        const code1Textarea = document.getElementById('code1');
+        const output1Pre = document.getElementById('output1');
+        const runCode2Button = document.getElementById('runCode2');
+        const code2Textarea = document.getElementById('code2');
+        const output2Pre = document.getElementById('output2');
+        const showHint2Button = document.getElementById('showHint2');
+        const hint2Box = document.getElementById('hint2');
+        const runCode3Button = document.getElementById('runCode3');
+        const code3Textarea = document.getElementById('code3');
+        const output3Pre = document.getElementById('output3');
+        const showHint3Button = document.getElementById('showHint3');
+        const hint3Box = document.getElementById('hint3');
+        const runCode4Button = document.getElementById('runCode4');
+        const code4Textarea = document.getElementById('code4');
+        const output4Pre = document.getElementById('output4');
+
+        async function loadPyodideAndSetButtons() {
+            const outputs = [output1Pre, output2Pre, output3Pre, output4Pre];
+            outputs.forEach(o => o.textContent = 'Loading Python interpreter...');
+            const buttons = [runCode1Button, runCode2Button, showHint2Button, runCode3Button, showHint3Button, runCode4Button];
+            buttons.forEach(b => b.disabled = true);
+
+            try {
+                pyodide = await loadPyodide();
+                isPyodideReady = true;
+                outputs.forEach(o => o.textContent = 'Python interpreter loaded. Ready to run code!');
+            } catch (error) {
+                console.error("Pyodide loading failed:", error);
+                outputs.forEach(o => o.textContent = 'Failed to load Python. Please refresh the page.');
+            } finally {
+                buttons.forEach(b => b.disabled = false);
+            }
+        }
+
+        runCode1Button.addEventListener('click', () => runPythonCode(code1Textarea.value, output1Pre));
+        runCode2Button.addEventListener('click', () => runPythonCode(code2Textarea.value, output2Pre));
+        showHint2Button.addEventListener('click', () => { hint2Box.style.display = 'block'; });
+        runCode3Button.addEventListener('click', () => runPythonCode(code3Textarea.value, output3Pre));
+        showHint3Button.addEventListener('click', () => { hint3Box.style.display = 'block'; });
+        runCode4Button.addEventListener('click', () => runPythonCode(code4Textarea.value, output4Pre));
+
+        async function runPythonCode(code, outputElement) {
+            outputElement.textContent = 'Running...';
+            if (!isPyodideReady) {
+                outputElement.textContent = 'Pyodide is not loaded yet.';
+                return;
+            }
+            try {
+                await pyodide.runPythonAsync(`
+import sys, io
+sys.stdout = io.StringIO()
+                `);
+                await pyodide.runPythonAsync(code);
+                let output = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputElement.textContent = output;
+            } catch (error) {
+                let errorMessage = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputElement.textContent = `Error:\n${error}\n\nPython Output:\n${errorMessage}`;
+            } finally {
+                await pyodide.runPythonAsync("sys.stdout = sys.__stdout__");
+            }
+        }
+
+        window.onload = loadPyodideAndSetButtons;
+    </script>
+</body>
+</html>
